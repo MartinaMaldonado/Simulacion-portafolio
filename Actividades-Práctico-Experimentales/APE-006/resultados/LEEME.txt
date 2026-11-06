@@ -1,0 +1,4 @@
+Esta carpeta se llena al ejecutar los programas.
+Python crea python_resultados.csv y las gráficas.
+Java crea java_resultados.csv.
+El comparador crea comparacion_final.csv.
