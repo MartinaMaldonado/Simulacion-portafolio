@@ -1,0 +1,18 @@
+Muestra: 10000 | Semilla: 42
+Uniforme: media = 0.497122 (teórica 0.5)
+Uniforme: varianza = 0.083063 (teórica 0.083333)
+Exponencial λ = 0.5: 10000 datos
+Primeros 10 valores (o todos si N < 10):
+2.974052, 1.155635, 3.912296, 2.390476, 0.197823, 7.428177, 2.863753, 3.084160, 0.274192, 1.197078
+
+  Lambda  Media teórica  Media experimental  Varianza teórica  Varianza experimental  Error media (%)  Error varianza (%)
+0.500000       2.000000            1.987719          4.000000               4.064723         0.614071            1.618068
+1.000000       1.000000            0.993859          1.000000               1.016181         0.614071            1.618068
+2.000000       0.500000            0.496930          0.250000               0.254045         0.614071            1.618068
+
+Interpretación:
+El histograma uniforme debe ser aproximadamente plano; el exponencial tiene mayor densidad cerca de cero.
+Al aumentar lambda, la media y la varianza disminuyen: los tiempos se concentran cerca de cero.
+Las diferencias respecto de la teoría se deben a la variabilidad de una muestra finita.
+En esta corrida, el error máximo de la media es 0.614% y el de la varianza es 1.618%.
+La cercanía visual y estadística es descriptiva; no constituye una prueba formal de ajuste.
