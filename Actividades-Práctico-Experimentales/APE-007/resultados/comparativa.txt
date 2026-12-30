@@ -1,0 +1,42 @@
+=== COMPARATIVA PYTHON vs JAVA - Monte Carlo (estimacion de pi) ===
+
+TABLA 1. Resultados lado a lado (tabla de la guia)
++-----------+-----------+----------+----------+------------+---------------+-------------+---------+
+|         N | pi Python |  pi Java | Error Py | Error Java | T Python (ms) | T Java (ms) | Py/Java |
++-----------+-----------+----------+----------+------------+---------------+-------------+---------+
+|     1,000 |  3.104000 | 3.104000 | 0.037593 |   0.037593 |        0.4170 |      0.0034 |  121.3x |
+|    10,000 |  3.118400 | 3.118400 | 0.023193 |   0.023193 |        5.5311 |      0.0286 |  193.6x |
+|   100,000 |  3.134600 | 3.134600 | 0.006993 |   0.006993 |       48.6218 |      0.3367 |  144.4x |
+| 1,000,000 |  3.140620 | 3.140620 | 0.000973 |   0.000973 |      524.1561 |      3.1243 |  167.8x |
++-----------+-----------+----------+----------+------------+---------------+-------------+---------+
+
+TABLA 2. Chi-cuadrado de homogeneidad Python vs Java (gl=1, critico 3.841, alfa=5%)
++-----------+-----------+---------+-----------------+--------+---------------+
+|         N | Nc Python | Nc Java | Misma secuencia |   chi2 |      Decision |
++-----------+-----------+---------+-----------------+--------+---------------+
+|     1,000 |       776 |     776 |              SI | 0.0000 | No rechaza H0 |
+|    10,000 |     7,796 |   7,796 |              SI | 0.0000 | No rechaza H0 |
+|   100,000 |    78,365 |  78,365 |              SI | 0.0000 | No rechaza H0 |
+| 1,000,000 |   785,155 | 785,155 |              SI | 0.0000 | No rechaza H0 |
++-----------+-----------+---------+-----------------+--------+---------------+
+
+TABLA 3. Pruebas estadisticas por lenguaje (menor al critico = pasa)
++-----------+--------------+----------------+---------+---------+--------------+----------------+
+|         N | chi2 unif Py | chi2 unif Java |   KS Py | KS Java | chi2 circ Py | chi2 circ Java |
++-----------+--------------+----------------+---------+---------+--------------+----------------+
+|     1,000 |      11.3600 |        11.3600 | 0.03053 | 0.03053 |       0.5240 |         0.5240 |
+|    10,000 |       4.7840 |         4.7840 | 0.00880 | 0.00880 |       1.9946 |         1.9946 |
+|   100,000 |       8.7240 |         8.7240 | 0.00252 | 0.00252 |       1.8132 |         1.8132 |
+| 1,000,000 |      10.8815 |        10.8815 | 0.00078 | 0.00078 |       0.3508 |         0.3508 |
++-----------+--------------+----------------+---------+---------+--------------+----------------+
+
+CONCLUSIONES
+1. Ambos programas obtuvieron EXACTAMENTE el mismo Nc en los 4 tamanos de muestra: usan la misma secuencia (mismo LCG y misma semilla), como pide la guia.
+2. Chi-cuadrado de homogeneidad (gl=1, critico 3.841): en todos los N el estadistico es menor al critico, no hay diferencia estadistica entre Python y Java.
+3. La mejor aproximacion de una sola corrida fue con N = 1,000,000 (pi ~ 3.140620, error 0.000973).
+4. El error estandar teorico baja de 0.05193 (N = 1,000) a 0.00164 (N = 1,000,000): decrece como 1/raiz(N); para dividir el error entre 10 se necesitan 100 veces mas puntos.
+5. Con 10 replicas por N, el error medio pasa de 0.03944 a 0.00130. Aumentar N reduce el error en promedio, pero NO garantiza que cada corrida individual quede mas cerca de pi (hay variabilidad aleatoria).
+6. Chi-cuadrado de ajuste del circulo (gl=1, critico 3.841): los aciertos son compatibles con Binomial(N, pi/4) en todos los N.
+7. Uniformidad del generador: chi-cuadrado aprobada y Kolmogorov-Smirnov aprobada (alfa = 5%).
+8. Java fue mas rapido en todos los N; con N = 1,000,000 es 167.8 veces mas rapido que Python (Java compila a codigo maquina via JIT; Python interpreta el bucle).
+9. Precision vs costo: el tiempo crece aproximadamente lineal con N, mientras el error solo baja como 1/raiz(N). Ganar un digito decimal cuesta 100 veces mas computo.
